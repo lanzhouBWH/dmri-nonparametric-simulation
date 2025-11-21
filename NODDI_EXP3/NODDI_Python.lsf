@@ -1,0 +1,59 @@
+#!/bin/bash
+#BSUB -J NODDI_Python[1-20]
+#BSUB -o output/NODDI_Python-%J-%I.out
+#BSUB -e output/NODDI_Python-%J-%I.err
+#BSUB -q bigmem
+#BSUB -n 1
+#BSUB -R rusage[mem=100000]
+
+# This is a sample script for use with the "vshort" queue
+# (or with the aaa-chunk queue if your group has some "adopt-a-nodes").
+#
+# It submits an array of 20 jobs with an estimated run time of 5 minutes each
+#
+# The vshort queue is for jobs which run for between 1 and 15 minutes 
+# Memory requirement should be specified if more than 500MB and cannot exceed 8GB.
+# All jobs in this queue must indicate the anticipated run-time with the -We option
+# Copy this script and then submit job as follows:
+# ---
+# cd ~/lsf
+# cp templates/example_vshort_array.lsf .
+# bsub < example_vshort_array.lsf
+# ---
+# Then look in the ~/lsf/output folder for the script log
+# that matches the job ID number
+
+# Please make a copy of this script for your own modifications
+
+echo '---PROCESS RESOURCE LIMITS---'
+ulimit -a
+echo '---SHARED LIBRARY PATH---'
+echo $LD_LIBRARY_PATH
+echo '---APPLICATION SEARCH PATH:---'
+echo $PATH
+echo '---LSF Parameters:---'
+printenv | grep '^LSF'
+echo '---LSB Parameters:---'
+printenv | grep '^LSB'
+echo '---LOADED MODULES:---'
+module list
+echo '---SHELL:---'
+echo $SHELL
+echo '---HOSTNAME:---'
+hostname
+echo '---MPICH_INTERFACE_HOSTNAME---'
+echo $MPICH_INTERFACE_HOSTNAME
+echo '---GROUP MEMBERSHIP (files are created in the first group listed):---'
+groups
+echo '---DEFAULT FILE PERMISSIONS (UMASK):---'
+umask
+echo '---CURRENT WORKING DIRECTORY:---'
+pwd
+echo '---DISK SPACE QUOTA---'
+df .
+echo '---TEMPORARY SCRATCH FOLDER ($TMPDIR):---'
+echo $TMPDIR
+
+echo "LSB_JOBINDEX = $LSB_JOBINDEX "
+module load anaconda/4.8.2
+python3 NODDI_Python.py

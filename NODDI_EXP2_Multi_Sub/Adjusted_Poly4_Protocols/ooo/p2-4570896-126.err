@@ -1,0 +1,12 @@
+Loading required package: oro.nifti
+oro.nifti 0.11.4
+Warning message:
+In datatyper(nim) :
+  Assuming FLOAT32 - changing @bitpix and @datatype in header
+Warning message:
+In datatyper(nim) :
+  Assuming FLOAT32 - changing @bitpix and @datatype in header
+Warning message:
+In datatyper(nim) :
+  Assuming FLOAT32 - changing @bitpix and @datatype in header
+/usr/share/lmod/lmod/init/bash: line 205: export: __add_sys_prefix_to_path: not a function

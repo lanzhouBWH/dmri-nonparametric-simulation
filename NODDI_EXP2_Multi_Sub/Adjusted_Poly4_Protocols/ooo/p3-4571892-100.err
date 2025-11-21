@@ -1,0 +1,22 @@
+Loading required package: oro.nifti
+oro.nifti 0.11.4
+Warning message:
+In datatyper(nim) :
+  Assuming FLOAT32 - changing @bitpix and @datatype in header
+Warning message:
+In datatyper(nim) :
+  Assuming FLOAT32 - changing @bitpix and @datatype in header
+Warning message:
+In datatyper(nim) :
+  Assuming FLOAT32 - changing @bitpix and @datatype in header
+/usr/share/lmod/lmod/init/bash: line 205: export: __add_sys_prefix_to_path: not a function
+Traceback (most recent call last):
+  File "/data/cci_radiology/Diffusion_Weighted_Project/NODDI_EXP2_Multi_Sub/Adjusted_Poly4_Protocols/PROTOCOL_3_S93.py", line 35, in <module>
+    ae.load_kernels()
+  File "/PHShome/zz962/.local/lib/python3.10/site-packages/amico/core.py", line 404, in load_kernels
+    self.KERNELS = self.model.resample( self.get_config('ATOMS_path'), idx_OUT, Ylm_OUT, self.get_config('doMergeB0'), self.get_config('ndirs') )
+  File "amico/models.pyx", line 722, in amico.models.NODDI.resample
+  File "amico/models.pyx", line 726, in amico.models.NODDI.resample
+  File "/PHShome/zz962/.local/lib/python3.10/site-packages/numpy/lib/npyio.py", line 427, in load
+    fid = stack.enter_context(open(os_fspath(file), "rb"))
+FileNotFoundError: [Errno 2] No such file or directory: '/data/cci_radiology/Diffusion_Weighted_Project/Saving_Path/Poly4_Data/100307/Protocol_3/mask_S93_Rep_50/kernels/NODDI/A_092.npy'

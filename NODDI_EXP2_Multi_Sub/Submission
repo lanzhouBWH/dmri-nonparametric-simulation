@@ -1,0 +1,18 @@
+
+cd /data/cci_radiology/Diffusion_Weighted_Project/NODDI_EXP2_Multi_Sub/Adjusted_Poly4_Protocols
+sbatch PROTOCOL_1_S93.SH
+sbatch PROTOCOL_2_S93.SH
+sbatch PROTOCOL_3_S93.SH
+sbatch PROTOCOL_4_S93.SH
+sbatch PROTOCOL_5_S93.SH
+sbatch PROTOCOL_6_S93.SH
+
+
+cd /data/cci_radiology/Diffusion_Weighted_Project/NODDI_EXP2_Multi_Sub/Unadjusted_Protocols
+sbatch PROTOCOL_1_S93.SH
+sbatch PROTOCOL_2_S93.SH
+sbatch PROTOCOL_3_S93.SH
+sbatch PROTOCOL_4_S93.SH
+sbatch PROTOCOL_5_S93.SH
+sbatch PROTOCOL_6_S93.SH
+
